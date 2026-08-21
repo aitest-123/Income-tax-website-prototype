@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Calm Tax Filing Portal"
+description = "A low-bandwidth, user-friendly redesign of the Indian income tax e-filing experience, with dashboard, guided return workflow, queue mode, preview, accessibility controls, and help chat."
+version = "1.0.0"
+id = "artifacts/calm-tax-filing"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21947
+
+[services.development]
+run = "pnpm --filter @workspace/calm-tax-filing run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/calm-tax-filing", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/calm-tax-filing/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21947"
+BASE_PATH = "/"

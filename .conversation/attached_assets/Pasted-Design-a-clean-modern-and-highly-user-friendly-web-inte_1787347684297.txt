@@ -1,0 +1,62 @@
+Design a clean, modern, and highly user-friendly web interface for the Indian Income Tax e-Filing Portal (prototype version). The overall style should be simple, minimal, professional, and calm — mostly white background with soft blue accents, rounded corners, clear typography, and excellent spacing. Everything must look clickable and interactive. Prioritize ease of use for first-time users while remaining efficient for experienced users.Overall Layout & DesignClean header with logo on the left, “Income Tax e-Filing” title, and a small user profile icon on the right.
+Soft blue primary color (#2563EB) for buttons and highlights.
+High contrast, large readable fonts, plenty of white space.
+Fully responsive (show both desktop and mobile versions if possible).
+Dark mode toggle available in the top-right corner.
+Everything is clickable — buttons, cards, progress steps, tips, etc. have clear hover states and visual feedback.
+
+Key Features to IncludeDashboard Home ScreenWelcome message with user’s name
+Clear cards: “Start New Return”, “Continue Draft”, “View Previous Returns”, “Download Acknowledgement”
+Recent Activity section showing last few actions
+System status indicator (green “Portal is running smoothly”)
+Smart Progress TrackerHorizontal progress bar at the top of every form page
+Steps: Personal Info → Income Details → Deductions → Tax Computation → Preview → Submit
+Completed steps show green checkmarks, current step is highlighted, future steps are grey
+Clickable steps so users can jump back
+User-Friendly Step-by-Step FormsOne clear section per screen (not long scrolling pages)
+Big clear headings and short helpful descriptions
+Smart pre-filled fields with easy “Edit” buttons
+Real-time soft validation (yellow warnings instead of red errors)
+Live helpful tips appearing next to fields (example: “Most people with one house can skip this section”)
+“How to fill this?” small info icons that open short tips when clicked
+Auto-Save & Draft SystemAutomatic save every few seconds
+Visible “Saved just now” status
+Always-visible “Save Draft” button
+Ability to name drafts
+Dashboard shows list of all saved drafts with “Continue” buttons
+Waiting List / Queue SystemWhen traffic is high, show a calm waiting screen:“You are in queue”
+Position number (e.g. 847)
+Estimated wait time
+Progress animation
+Option to get notified (SMS/Email) when turn comes
+Soft message: “This queue system prevents crashes and keeps the portal stable for everyone”
+One-Page Summary / Preview ScreenClean cards showing all filled information
+“Edit” button next to each section
+Big green “Looks Good – Submit Return” button
+Success confetti animation after successful submission (subtle and professional)
+Chatbot Option (not always open)Floating circular chatbot icon in the bottom-right corner
+When clicked, it opens a clean chat panel from the side or bottom
+Chatbot can guide users (“How do I claim 80C?”, “Where is the preview?”)
+Option to close it easily
+Additional Helpful ElementsGuided Mode / Expert Mode toggle
+Keyboard shortcuts tooltip (Ctrl+S to save, etc.)
+High contrast mode and larger text options
+Search bar inside forms (“Search for Section 80C”)
+Empty state messages that are friendly and helpful
+“Estimated time left for this step” small text
+Clear “Back” and “Next” buttons at the bottom of every form page
+Interaction & Micro-detailsAll buttons and cards have smooth hover effects
+Loading states are gentle (soft skeleton loaders instead of spinning circles)
+Success and warning messages are clear and friendly
+Mobile version has bottom navigation and larger touch targets
+Accessibility: proper contrast, readable fonts, screen-reader friendly
+
+Overall FeelingThe entire experience should feel calm, supportive, and stress-free — especially during peak filing time. Users should never feel lost or panicked. Every screen should gently guide them forward.Create high-fidelity, realistic UI screens showing:Dashboard
+Form filling page (with progress bar + tips)
+Waiting queue screen
+Preview/Summary page
+Chatbot panel open
+Mobile version of the main screens
+
+Make it look like a real, production-ready government portal that citizens would actually enjoy using.
+
