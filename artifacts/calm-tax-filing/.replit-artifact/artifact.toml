@@ -1,9 +1,9 @@
 kind = "web"
 previewPath = "/"
-title = "Calm Tax Filing Portal"
+title = "Income Tax Website Prototype India"
 description = "A low-bandwidth, user-friendly redesign of the Indian income tax e-filing experience, with dashboard, guided return workflow, queue mode, preview, accessibility controls, and help chat."
 version = "1.0.0"
-id = "artifacts/calm-tax-filing"
+id = "artifacts/income-tax-website-prototype-india"
 router = "path"
 
 [[services]]
@@ -12,10 +12,10 @@ paths = [ "/" ]
 localPort = 21947
 
 [services.development]
-run = "pnpm --filter @workspace/calm-tax-filing run dev"
+run = "pnpm --filter @workspace/income-tax-website-prototype-india run dev"
 
 [services.production]
-build = [ "pnpm", "--filter", "@workspace/calm-tax-filing", "run", "build" ]
+build = [ "pnpm", "--filter", "@workspace/income-tax-website-prototype-india", "run", "build" ]
 serve = "static"
 publicDir = "artifacts/calm-tax-filing/dist/public"
 
