@@ -98,9 +98,102 @@
   .mono-font { font-family: var(--app-font-mono); }
 }
 
+html { font-size: 100%; transition: font-size 0.15s ease-out; }
 body.large-text { font-size: 110%; }
-body.high-contrast { --border: 217 27% 61%; --muted-foreground: 215 25% 31%; }
-.dark.high-contrast { --border: 216 17% 48%; --muted-foreground: 216 20% 82%; }
+body.high-contrast, html.high-contrast {
+  --border: 217 35% 45%;
+  --input: 217 35% 45%;
+  --muted-foreground: 217 40% 20%;
+}
+.dark body.high-contrast, html.dark.high-contrast, .dark.high-contrast {
+  --border: 216 25% 65%;
+  --input: 216 25% 65%;
+  --muted-foreground: 216 25% 90%;
+  --muted: 217 28% 28%;
+}
+
+/* ─── Toggle Switch Visibility Fix (light mode & lite mode) ─────────────────
+   In light mode the track bg-muted can blend with the white thumb.
+   We give the OFF-state track a visible border so it's always clear.
+   We also make the thumb slightly grey-tinted in OFF state for contrast. */
+[role="switch"]:not([aria-checked="true"]) {
+  border: 1.5px solid hsl(var(--border)) !important;
+}
+/* In lite mode box-shadow is stripped — add an inset shadow replacement */
+.lite-mode [role="switch"] {
+  outline: 1.5px solid hsl(var(--border));
+  outline-offset: 0;
+}
+/* Ensure the thumb circle always has at least a faint border in light mode */
+:root:not(.dark) [role="switch"] > span {
+  border: 1px solid hsl(var(--border) / 0.6);
+  background: #f8f8f8 !important;
+}
+
+/* Custom Range Slider styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]:focus {
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 8px;
+  background: hsl(var(--secondary));
+  border-radius: 9999px;
+  border: 1px solid hsl(var(--border));
+}
+
+.dark input[type="range"]::-webkit-slider-runnable-track {
+  background: hsl(217 28% 20%);
+  border-color: hsl(217 20% 30%);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: hsl(var(--primary));
+  border: 2.5px solid hsl(var(--card));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  margin-top: -6px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+input[type="range"]::-webkit-slider-thumb:active {
+  transform: scale(1.05);
+}
+
+input[type="range"]::-moz-range-track {
+  width: 100%;
+  height: 8px;
+  background: hsl(var(--secondary));
+  border-radius: 9999px;
+  border: 1px solid hsl(var(--border));
+}
+
+input[type="range"]::-moz-range-thumb {
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: hsl(var(--primary));
+  border: 2.5px solid hsl(var(--card));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease;
+}
 
 @keyframes rise-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes pulse-soft { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
@@ -109,3 +202,63 @@ body.high-contrast { --border: 217 27% 61%; --muted-foreground: 215 25% 31%; }
 .delay-2 { animation-delay: .14s; }
 .delay-3 { animation-delay: .21s; }
 .pulse-soft { animation: pulse-soft 2.4s ease-in-out infinite; }
+
+/* ─── Lite Mode / Low-Bandwidth / High Performance Mode ──────────────────── */
+.lite-mode,
+.lite-mode *,
+.lite-mode *::before,
+.lite-mode *::after {
+  animation: none !important;
+  transition: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  background-image: none !important; /* Flatten all background gradients & patterns */
+}
+
+/* Flatter surfaces, crisp solid borders, higher contrast text & desaturated accent */
+.lite-mode {
+  --background: 220 14% 97%;
+  --foreground: 220 40% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 220 40% 10%;
+  --border: 220 15% 70%;
+  --input: 220 15% 65%;
+  --muted: 220 12% 92%;
+  --muted-foreground: 220 18% 28%;
+  --secondary: 220 12% 90%;
+  --secondary-foreground: 220 40% 10%;
+  --primary: 215 50% 30%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 215 40% 42%;
+  --accent-foreground: 0 0% 100%;
+}
+
+.dark.lite-mode,
+.dark .lite-mode {
+  --background: 220 20% 8%;
+  --foreground: 0 0% 98%;
+  --card: 220 18% 13%;
+  --card-foreground: 0 0% 98%;
+  --border: 220 14% 34%;
+  --input: 220 14% 40%;
+  --muted: 220 16% 18%;
+  --muted-foreground: 220 14% 80%;
+  --secondary: 220 16% 20%;
+  --secondary-foreground: 0 0% 98%;
+  --primary: 210 50% 60%;
+  --primary-foreground: 220 20% 8%;
+  --accent: 210 40% 55%;
+  --accent-foreground: 220 20% 8%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
