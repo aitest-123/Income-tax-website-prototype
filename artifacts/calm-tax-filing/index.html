@@ -15,7 +15,29 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <script>
+      (function() {
+        try {
+          var p = JSON.parse(localStorage.getItem('nivara-preferences-v1') || '{}');
+          if (p.dark) document.documentElement.classList.add('dark');
+          if (p.liteMode) document.documentElement.classList.add('lite-mode');
+          document.documentElement.style.fontSize = (p.fontSize || 85) + '%';
+          var themes = {
+            teal: { p: '183 43% 31%', a: '29 79% 52%' },
+            onyx: { p: '224 20% 32%', a: '35 90% 52%' },
+            blue: { p: '221 68% 38%', a: '35 90% 50%' },
+            emerald: { p: '158 52% 32%', a: '37 75% 50%' },
+            purple: { p: '262 52% 40%', a: '28 80% 52%' },
+            rose: { p: '344 55% 36%', a: '26 82% 52%' }
+          };
+          var t = themes[p.theme || 'teal'] || themes.teal;
+          document.documentElement.style.setProperty('--primary', t.p);
+          document.documentElement.style.setProperty('--ring', t.p);
+          document.documentElement.style.setProperty('--accent', t.a);
+        } catch(e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
