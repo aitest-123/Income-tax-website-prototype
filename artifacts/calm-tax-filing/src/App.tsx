@@ -616,24 +616,24 @@ function Header({
   }, []);
 
   return (
-    <header ref={headerRef} className="flex h-14 md:h-16 items-center justify-between px-4 md:px-6">
-      <div className="flex items-center gap-3">
-        <button className="flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-xl md:hidden hover:bg-secondary active:scale-95 transition-all cursor-pointer" onClick={onMenu} aria-label="Open navigation" data-testid="button-open-navigation">
-          <Menu size={20} />
+    <header ref={headerRef} className="flex h-14 md:h-16 items-center justify-between px-3 sm:px-4 md:px-6">
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+        <button className="flex h-10 w-10 sm:h-11 sm:w-11 min-h-[40px] min-w-[40px] items-center justify-center rounded-xl md:hidden hover:bg-secondary active:scale-95 transition-all cursor-pointer shrink-0" onClick={onMenu} aria-label="Open navigation" data-testid="button-open-navigation">
+          <Menu size={19} />
         </button>
-        <Link href="/" className="flex items-center gap-2.5 group transition-transform duration-300 hover:scale-[1.03] active:scale-95" data-testid="link-brand-home">
-          <span className="transition-transform duration-300 group-hover:rotate-6 inline-flex"><IconMark /></span>
-          <div className="flex flex-col leading-tight">
-            <span className="text-xs sm:text-sm font-bold tracking-tight text-foreground">Income Tax Department</span>
-            <span className="text-[10px] text-muted-foreground font-medium hidden sm:inline">Govt. of India · e-Filing 2.0</span>
+        <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group transition-transform duration-300 hover:scale-[1.02] active:scale-95 min-w-0" data-testid="link-brand-home">
+          <span className="transition-transform duration-300 group-hover:rotate-6 inline-flex shrink-0"><IconMark /></span>
+          <div className="flex flex-col leading-tight min-w-0">
+            <span className="text-xs sm:text-sm font-bold tracking-tight text-foreground truncate">Income Tax Department</span>
+            <span className="text-[10px] text-muted-foreground font-medium hidden sm:inline truncate">Govt. of India · e-Filing 2.0</span>
           </div>
         </Link>
       </div>
 
-      <div className="flex items-center gap-1.5 sm:gap-2.5">
+      <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
         {!isOnline ? (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-1 text-[10px] font-bold text-amber-700 dark:text-amber-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse" /> Offline (Local Sync)
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] font-bold text-amber-700 dark:text-amber-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse" /> <span className="hidden xs:inline">Offline</span> Sync
           </span>
         ) : (
           <span className="hidden items-center gap-1.5 text-xs text-muted-foreground lg:flex font-medium">
@@ -657,12 +657,12 @@ function Header({
                 setNotifications(prev => prev.map(n => ({ ...n, read: true })));
               }
             }}
-            className="relative flex h-9 w-9 items-center justify-center rounded-xl border text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
+            className="relative flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl border text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors cursor-pointer"
             aria-label="Statutory and filing notifications"
             title="Notifications & Alerts"
             data-testid="button-header-notifications"
           >
-            <Bell size={16} className="text-foreground" />
+            <Bell size={15} className="text-foreground" />
             {unreadCount > 0 && (
               <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[8px] font-bold text-primary-foreground shadow-sm animate-pulse">
                 {unreadCount}
@@ -713,12 +713,12 @@ function Header({
         <div className="relative">
           <button
             onClick={() => setAccessOpen(v => !v)}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
+            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl border text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors cursor-pointer"
             aria-label="Display & Accessibility settings"
             title="Display, Font size, Contrast, Lite Mode"
             data-testid="button-quick-accessibility"
           >
-            <Settings size={16} className="text-primary" />
+            <Settings size={15} className="text-primary" />
           </button>
           {accessOpen && (
             <>
@@ -1180,25 +1180,28 @@ function Sidebar({ open, onClose, progress, highlightedNav, submitted }: { open:
 function BottomNav({ onOpenMore }: { onOpenMore: () => void }) {
   const [location] = useLocation();
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t bg-card/95 px-2 pb-[env(safe-area-inset-bottom)] pt-1 backdrop-blur-md md:hidden" aria-label="Mobile navigation">
+    <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-border/80 bg-card/90 dark:bg-card/85 px-2 pb-[calc(env(safe-area-inset-bottom)+4px)] pt-1.5 backdrop-blur-2xl shadow-[0_-8px_30px_rgba(0,0,0,0.06)] dark:shadow-[0_-8px_30px_rgba(0,0,0,0.3)] md:hidden" aria-label="Mobile navigation">
       {/* Home link */}
-      <Link href="/" className={`flex flex-col items-center justify-center gap-1 min-h-[48px] py-1 text-[10px] font-semibold transition-colors active:scale-95 ${location === '/' ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`}>
-        <Home size={19} />
+      <Link href="/" className={`relative flex flex-col items-center justify-center gap-1 min-h-[50px] py-1 text-[10px] font-bold transition-all active:scale-95 ${location === '/' ? 'text-primary font-extrabold' : 'text-muted-foreground hover:text-foreground'}`}>
+        {location === '/' && <span className="absolute -top-1.5 h-1 w-8 rounded-full bg-primary shadow-xs" />}
+        <Home size={19} className={location === '/' ? 'stroke-[2.5]' : 'stroke-2'} />
         <span>Home</span>
       </Link>
       {/* File ITR link */}
-      <Link href="/return" className={`flex flex-col items-center justify-center gap-1 min-h-[48px] py-1 text-[10px] font-semibold transition-colors active:scale-95 ${location === '/return' ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`}>
-        <PenLine size={19} />
+      <Link href="/return" className={`relative flex flex-col items-center justify-center gap-1 min-h-[50px] py-1 text-[10px] font-bold transition-all active:scale-95 ${location === '/return' ? 'text-primary font-extrabold' : 'text-muted-foreground hover:text-foreground'}`}>
+        {location === '/return' && <span className="absolute -top-1.5 h-1 w-8 rounded-full bg-primary shadow-xs" />}
+        <PenLine size={19} className={location === '/return' ? 'stroke-[2.5]' : 'stroke-2'} />
         <span>File ITR</span>
       </Link>
       {/* Services link */}
-      <Link href="/services" className={`flex flex-col items-center justify-center gap-1 min-h-[48px] py-1 text-[10px] font-semibold transition-colors active:scale-95 ${location === '/services' ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`}>
-        <Sparkles size={19} />
+      <Link href="/services" className={`relative flex flex-col items-center justify-center gap-1 min-h-[50px] py-1 text-[10px] font-bold transition-all active:scale-95 ${location === '/services' ? 'text-primary font-extrabold' : 'text-muted-foreground hover:text-foreground'}`}>
+        {location === '/services' && <span className="absolute -top-1.5 h-1 w-8 rounded-full bg-primary shadow-xs" />}
+        <Sparkles size={19} className={location === '/services' ? 'stroke-[2.5]' : 'stroke-2'} />
         <span>Services</span>
       </Link>
       {/* More Options drawer */}
-      <button onClick={onOpenMore} className="flex flex-col items-center justify-center gap-1 min-h-[48px] py-1 text-[10px] font-semibold text-muted-foreground hover:text-foreground transition-colors active:scale-95 cursor-pointer">
-        <MoreHorizontal size={19} />
+      <button onClick={onOpenMore} className="relative flex flex-col items-center justify-center gap-1 min-h-[50px] py-1 text-[10px] font-bold text-muted-foreground hover:text-foreground transition-all active:scale-95 cursor-pointer">
+        <MoreHorizontal size={19} className="stroke-2" />
         <span>More</span>
       </button>
     </nav>
@@ -2453,7 +2456,7 @@ function Shell({
       </div>
 
       {/* Floating Rhombus Dock Header (Sticky top dock with rounded edges & no overflow clipping) */}
-      <div className="sticky top-8 z-40 w-full px-3 sm:px-5 max-w-[1400px] mx-auto pointer-events-none">
+      <div className="sticky top-8 z-40 w-full px-2.5 sm:px-5 max-w-[1400px] mx-auto pointer-events-none">
         <div className="pointer-events-auto rounded-2xl md:rounded-[32px] border-2 border-border/90 bg-card/90 dark:bg-card/85 backdrop-blur-xl shadow-lg shadow-black/[0.04] dark:shadow-black/25">
           <Header
             onMenu={toggleMenu}
@@ -2480,9 +2483,9 @@ function Shell({
       </div>
 
       {/* Main Container: Left Sidebar + Right Page Content */}
-      <div className="flex flex-1 flex-col md:flex-row items-start px-3 sm:px-5 max-w-[1400px] w-full mx-auto mt-2 md:gap-5">
+      <div className="flex flex-1 flex-col md:flex-row items-start px-2.5 sm:px-5 max-w-[1400px] w-full mx-auto mt-2 md:gap-5">
         <Sidebar open={isMenuOpen} onClose={closeMenu} progress={progress} highlightedNav={highlightedNav} submitted={submitted} />
-        <div className="w-full min-w-0 flex-1 flex flex-col justify-between pb-16 md:pb-6">
+        <div className="w-full min-w-0 flex-1 flex flex-col justify-between pb-28 md:pb-6">
           <div>
             {children}
           </div>
@@ -2501,8 +2504,8 @@ function PageIntro({ eyebrow, title, description, children }: { eyebrow: string;
     <div className="mb-6 sm:mb-8 flex flex-col justify-between gap-4 sm:gap-5 md:flex-row md:items-end">
       <div>
         <p className="mb-1.5 sm:mb-2 text-xs font-bold uppercase tracking-[.16em] text-primary">{eyebrow}</p>
-        <h1 className="display-font text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-[1.1] tracking-tight text-foreground break-words">{title}</h1>
-        <p className="mt-2.5 sm:mt-3 max-w-xl text-xs sm:text-sm leading-relaxed sm:leading-6 text-muted-foreground">{description}</p>
+        <h1 className="display-font text-xl sm:text-3xl md:text-4xl lg:text-5xl leading-[1.15] sm:leading-[1.1] tracking-tight text-foreground break-words">{title}</h1>
+        <p className="mt-2 sm:mt-3 max-w-xl text-xs sm:text-sm leading-relaxed sm:leading-6 text-muted-foreground">{description}</p>
       </div>
       {children}
     </div>
@@ -2844,12 +2847,12 @@ function Dashboard({ taxpayer, draft, activity, progress, tax, submitted, onDevO
   }, [highlightedNav]);
 
   return (
-    <main className="mx-auto max-w-[1240px] px-5 py-8 md:px-10 md:py-11 space-y-6">
+    <main className="mx-auto max-w-[1240px] px-3.5 sm:px-5 py-5 sm:py-8 md:px-10 md:py-11 space-y-6">
       {/* Duolingo-style Deadline Streak / Nudge Banner */}
       <DeadlineStreakBanner />
 
       {/* Navigation Sub-Tabs Dock */}
-      <div className="sticky top-[106px] z-30 mt-2 mb-3 rounded-full bg-card/95 backdrop-blur-md border border-border/85 px-3 py-2 flex overflow-x-auto gap-2 scrollbar-none shadow-sm mx-auto w-max max-w-[96vw]">
+      <div className="sticky top-[76px] md:top-[106px] z-30 mt-1 mb-3 rounded-2xl md:rounded-full bg-card/95 backdrop-blur-md border border-border/85 p-1.5 sm:px-3 sm:py-2 flex overflow-x-auto gap-1.5 sm:gap-2 scrollbar-none shadow-sm mx-auto w-full md:w-max max-w-[98vw]">
         {[
           { id: 'filing', label: 'Filing & Returns' },
           { id: 'calculator', label: 'Tax Calculator' },
@@ -2866,7 +2869,7 @@ function Dashboard({ taxpayer, draft, activity, progress, tax, submitted, onDevO
                 setActiveTab(tab.id as any);
                 if (isTabHighlighted) setHighlightedNav?.(null);
               }}
-              className={`px-3.5 sm:px-4 py-2 min-h-[40px] text-xs font-semibold rounded-full transition-all duration-200 whitespace-nowrap relative cursor-pointer active:scale-95 ${
+              className={`px-3 sm:px-4 py-1.5 sm:py-2 min-h-[38px] sm:min-h-[40px] text-xs font-bold rounded-xl md:rounded-full transition-all duration-200 whitespace-nowrap relative cursor-pointer active:scale-95 ${
                 activeTab === tab.id
                   ? 'bg-primary text-primary-foreground shadow-md scale-[1.02]'
                   : isTabHighlighted
@@ -2887,13 +2890,13 @@ function Dashboard({ taxpayer, draft, activity, progress, tax, submitted, onDevO
       </div>
 
       {activeTab === 'filing' && (
-        <div className="space-y-12 animate-in fade-in duration-300">
-          <div className="rise-in rounded-[1.5rem] border bg-[hsl(var(--secondary)/.55)] p-8 md:p-12">
-            <div className="flex flex-col justify-between gap-10 md:flex-row md:items-center">
+        <div className="space-y-8 sm:space-y-12 animate-in fade-in duration-300">
+          <div className="rise-in rounded-2xl md:rounded-[1.5rem] border bg-[hsl(var(--secondary)/.55)] p-4 sm:p-7 md:p-12">
+            <div className="flex flex-col justify-between gap-6 md:gap-10 md:flex-row md:items-center">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[.16em] text-primary">Taxpayer: {taxpayer.name} · PAN: {taxpayer.pan}</p>
-                <h1 className="display-font mt-3 max-w-2xl text-4xl leading-[1.04] md:text-6xl">Income Tax e-Filing<br /><span className="text-primary">AY 2025-26 Portal</span></h1>
-                <p className="mt-5 max-w-xl text-sm leading-7 text-muted-foreground">
+                <h1 className="display-font mt-2.5 sm:mt-3 max-w-2xl text-2xl sm:text-4xl leading-[1.1] md:text-6xl">Income Tax e-Filing<br /><span className="text-primary">AY 2025-26 Portal</span></h1>
+                <p className="mt-3 sm:mt-5 max-w-xl text-xs sm:text-sm leading-6 sm:leading-7 text-muted-foreground">
                   {persona === 'senior' || persona === 'superSenior'
                     ? 'Designated assessment and statutory deduction filing interface for Senior Citizens (60+) and Super Senior Citizens (80+).'
                     : persona === 'business'
@@ -2914,7 +2917,7 @@ function Dashboard({ taxpayer, draft, activity, progress, tax, submitted, onDevO
                   </select>
                 </label>
               </div>
-              <div className="flex shrink-0 flex-col items-start rounded-2xl border bg-card p-6 md:w-72 shadow-sm">
+              <div className="flex shrink-0 flex-col items-start rounded-2xl border bg-card p-4 sm:p-6 w-full md:w-72 shadow-sm">
                 {submitted ? (
                   <div className="w-full space-y-3">
                     <div className="flex w-full items-center justify-between">
@@ -4237,7 +4240,7 @@ function Field({
         }}
         onBlur={() => setIsFocused(false)}
         aria-invalid={Boolean(visibleError)}
-        className={`w-full min-h-[44px] rounded-2xl border bg-background px-3.5 py-2.5 text-xs outline-none transition-all focus:ring-2 focus:ring-ring ${
+        className={`w-full min-h-[44px] rounded-2xl border bg-background px-3.5 py-2.5 text-sm sm:text-xs outline-none transition-all focus:ring-2 focus:ring-ring ${
           visibleError ? 'border-destructive' : ''
         }`}
         data-testid={testId}
@@ -4920,8 +4923,8 @@ function ReturnPage({
       )}
 
       <PageIntro eyebrow="Income Tax Return · AY 2025-26" title="ITR Preparation & Filing" description={mode === 'guided' ? "Step-by-step statutory filing workflow. Disclose income heads, claim allowable deductions, and compute final tax liabilities." : "Direct schedule entry mode for experienced tax filers."}>
-        <div className="flex items-center gap-2">
-          <div className="flex items-center rounded-xl border bg-card p-1">
+        <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none w-full sm:w-auto -mx-1 px-1 sm:mx-0 sm:px-0 shrink-0">
+          <div className="flex items-center rounded-xl border bg-card p-1 shrink-0">
             <button onClick={() => setMode('guided')} className={`rounded-lg px-3 py-2 text-xs font-bold transition-all ${mode === 'guided' ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'}`} data-testid="button-guided-mode">Guided</button>
             <button onClick={() => setMode('expert')} className={`rounded-lg px-3 py-2 text-xs font-bold transition-all ${mode === 'expert' ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'}`} data-testid="button-expert-mode">Expert</button>
           </div>
@@ -5051,12 +5054,12 @@ function ReturnPage({
           </aside>
 
           <section className="min-w-0">
-            <div className="mb-5 flex gap-2 overflow-x-auto pb-1.5 scrollbar-none lg:hidden -mx-1 px-1">
+            <div className="mb-5 flex gap-1.5 sm:gap-2 overflow-x-auto pb-1.5 scrollbar-none lg:hidden -mx-1 px-1">
               {steps.map((item, index) => (
                 <button
                   key={item.id}
                   onClick={() => go(index)}
-                  className={`flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 min-h-[40px] text-xs font-bold transition-all active:scale-95 cursor-pointer ${
+                  className={`flex shrink-0 items-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-full border px-3 sm:px-3.5 py-1.5 sm:py-2 min-h-[38px] sm:min-h-[40px] text-xs font-bold transition-all active:scale-95 cursor-pointer ${
                     step === item.id
                       ? 'border-primary bg-primary text-primary-foreground shadow-sm'
                       : 'bg-card text-muted-foreground hover:text-foreground hover:bg-secondary'

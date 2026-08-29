@@ -1,6 +1,7 @@
 import React from 'react';
 import { Sparkles, SlidersHorizontal, MessageCircle, ArrowRight, Clock3, ShieldCheck, Zap, CheckCircle2 } from 'lucide-react';
 import { FilingSessionController } from './FilingSessionController';
+import { Link } from 'wouter';
 
 export function FilingModeSelector({
   onSelectGuided,
@@ -22,7 +23,7 @@ export function FilingModeSelector({
   onReviseReturn?: () => void;
 }) {
   return (
-    <main className="mx-auto max-w-[850px] px-5 py-8 md:px-10 md:py-12 space-y-8 animate-in fade-in duration-200">
+    <main className="mx-auto max-w-[850px] px-3.5 sm:px-5 py-5 sm:py-8 md:px-10 md:py-12 space-y-6 sm:space-y-8 animate-in fade-in duration-200">
       {/* Synchronized 10-Min Session Timer and Inactivity Alert */}
       <FilingSessionController
         slotExpiresAt={slotExpiresAt}
@@ -55,13 +56,12 @@ export function FilingModeSelector({
                 Revise Return u/s 139(5)
               </button>
             )}
-            <button
-              type="button"
-              onClick={() => window.location.href = '/submissions'}
+            <Link
+              href="/submissions"
               className="text-xs font-bold bg-primary text-primary-foreground hover:opacity-90 px-3 py-1.5 rounded-xl transition-all cursor-pointer"
             >
               View in Submissions →
-            </button>
+            </Link>
           </div>
         </div>
       )}
@@ -97,7 +97,7 @@ export function FilingModeSelector({
         {/* Card 1: Guided Mode (Existing Statutory System) */}
         <div
           onClick={onSelectGuided}
-          className="group rounded-3xl border-2 border-border/80 bg-card p-6 md:p-8 shadow-sm hover:border-primary/50 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between space-y-6"
+          className="group rounded-2xl sm:rounded-3xl border-2 border-border/80 bg-card p-4 sm:p-6 md:p-8 shadow-sm hover:border-primary/50 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between space-y-5 sm:space-y-6"
         >
           <div className="space-y-4">
             <div className="flex items-center justify-between">
@@ -134,7 +134,7 @@ export function FilingModeSelector({
         {/* Card 2: Ask-Me Mode (QuickChat Interview) */}
         <div
           onClick={onSelectInterview}
-          className="group rounded-3xl border-2 border-primary/40 bg-gradient-to-b from-primary/5 to-card p-6 md:p-8 shadow-sm hover:border-primary hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between space-y-6 relative overflow-hidden"
+          className="group rounded-2xl sm:rounded-3xl border-2 border-primary/40 bg-gradient-to-b from-primary/5 to-card p-4 sm:p-6 md:p-8 shadow-sm hover:border-primary hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between space-y-5 sm:space-y-6 relative overflow-hidden"
         >
           <div className="space-y-4">
             <div className="flex items-center justify-between">

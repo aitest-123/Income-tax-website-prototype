@@ -7,6 +7,7 @@ import {
 import { TaxGlossaryTerm } from './PlainEnglishToggle';
 import { IncomeBreakdownChart } from './IncomeBreakdownChart';
 import { FilingSessionController } from './FilingSessionController';
+import { Link, useLocation } from 'wouter';
 
 export interface InterviewFilingFlowProps {
   taxpayer: any;
@@ -352,7 +353,7 @@ export function InterviewFilingFlow({
   const refundDue = Math.max(0, totalTdsCredits - chosenTax);
 
   return (
-    <main className="mx-auto max-w-[850px] px-4 py-8 md:px-8 space-y-6">
+    <main className="mx-auto max-w-[850px] px-3.5 sm:px-4 py-5 sm:py-8 md:px-8 space-y-5 sm:space-y-6">
       {/* Synchronized 10-Min Session Timer & 1-Min Inactivity Alert */}
       <FilingSessionController
         slotExpiresAt={slotExpiresAt}
@@ -383,21 +384,20 @@ export function InterviewFilingFlow({
             >
               Revise Return u/s 139(5)
             </button>
-            <button
-              type="button"
-              onClick={() => window.location.href = '/submissions'}
+            <Link
+              href="/submissions"
               className="text-xs font-bold bg-primary text-primary-foreground hover:opacity-90 px-3 py-1.5 rounded-xl transition-all cursor-pointer"
             >
               View in Submissions →
-            </button>
+            </Link>
           </div>
         </div>
       )}
 
       {/* Top Header: Controls and Mode Switchers */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary shrink-0">
             <MessageCircle size={18} />
           </div>
           <div>
@@ -406,17 +406,17 @@ export function InterviewFilingFlow({
           </div>
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap">
+        <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none w-full sm:w-auto -mx-1 px-1 sm:mx-0 sm:px-0 shrink-0">
           {/* Fill Prototype Data Button */}
           <button
             type="button"
             onClick={fillPrototypeData}
-            className="flex items-center gap-1.5 rounded-xl border border-primary/40 bg-primary/10 hover:bg-primary/20 text-primary px-3 py-1.5 text-xs font-bold transition-all shadow-xs cursor-pointer"
+            className="flex shrink-0 items-center gap-1.5 rounded-xl border border-primary/40 bg-primary/10 hover:bg-primary/20 text-primary px-3 py-1.5 text-xs font-bold transition-all shadow-xs cursor-pointer"
             title="Fill with realistic prototype disclosures & preview calculations (Alt+F)"
           >
             <Sparkles size={13} className="text-primary" />
             <span>Fill Prototype Data</span>
-            <span className="text-[10px] font-mono bg-primary/20 px-1.5 py-0.2 rounded text-primary">Alt+F</span>
+            <span className="text-[10px] font-mono bg-primary/20 px-1.5 py-0.2 rounded text-primary hidden sm:inline">Alt+F</span>
           </button>
 
           {/* Waiting Room Simulator Button */}
@@ -424,7 +424,7 @@ export function InterviewFilingFlow({
             <button
               type="button"
               onClick={onSimulateTraffic}
-              className="flex items-center gap-1.5 rounded-xl border bg-secondary/50 hover:bg-secondary px-3 py-1.5 text-xs font-bold text-muted-foreground hover:text-foreground transition-all cursor-pointer"
+              className="flex shrink-0 items-center gap-1.5 rounded-xl border bg-secondary/50 hover:bg-secondary px-3 py-1.5 text-xs font-bold text-muted-foreground hover:text-foreground transition-all cursor-pointer"
               title="Launch Peak Season Waiting Room Queue Simulator"
             >
               <Clock3 size={13} className="text-amber-500" />
@@ -436,7 +436,7 @@ export function InterviewFilingFlow({
           <button
             type="button"
             onClick={onReselectMode}
-            className="text-xs font-bold text-muted-foreground hover:text-foreground border rounded-xl px-3 py-1.5 hover:bg-secondary transition-colors cursor-pointer"
+            className="shrink-0 text-xs font-bold text-muted-foreground hover:text-foreground border rounded-xl px-3 py-1.5 hover:bg-secondary transition-colors cursor-pointer"
             title="Back to Mode Selection Screen"
           >
             ← Reselect Mode
@@ -446,7 +446,7 @@ export function InterviewFilingFlow({
           <button
             type="button"
             onClick={onSwitchToGuided}
-            className="text-xs font-bold text-primary bg-primary/10 hover:bg-primary/15 border border-primary/25 rounded-xl px-3 py-1.5 transition-all flex items-center gap-1 cursor-pointer"
+            className="shrink-0 text-xs font-bold text-primary bg-primary/10 hover:bg-primary/15 border border-primary/25 rounded-xl px-3 py-1.5 transition-all flex items-center gap-1 cursor-pointer"
             title="Jump directly to Guided Schedules"
           >
             <span>Switch to Guided Mode</span>
@@ -470,20 +470,20 @@ export function InterviewFilingFlow({
       </div>
 
       {/* Active Question Card */}
-      <div className="rounded-3xl border-2 border-border/80 bg-card p-6 md:p-8 shadow-sm space-y-6 animate-in fade-in duration-200">
+      <div className="rounded-2xl sm:rounded-3xl border-2 border-border/80 bg-card p-4 sm:p-6 md:p-8 shadow-sm space-y-5 sm:space-y-6 animate-in fade-in duration-200">
         {submitted && stepIndex !== 8 && (
-          <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
+          <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-3 sm:p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
             <div className="flex items-center gap-2">
               <ShieldCheck size={16} className="text-amber-600 dark:text-amber-400 shrink-0" />
               <p className="text-xs font-bold text-amber-900 dark:text-amber-200">
                 Interview Locked: Return already filed with CPC (ACK-2025-948102)
               </p>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
               <button
                 type="button"
                 onClick={() => setStepIndex(8)}
-                className="text-xs font-bold bg-primary text-primary-foreground hover:opacity-90 px-3 py-1 rounded-lg transition-all cursor-pointer shadow-xs"
+                className="text-xs font-bold bg-primary text-primary-foreground hover:opacity-90 px-3 py-1.5 rounded-lg transition-all cursor-pointer shadow-xs"
               >
                 View Filed Receipt & Graphs →
               </button>
@@ -491,7 +491,7 @@ export function InterviewFilingFlow({
                 <button
                   type="button"
                   onClick={onReviseReturn}
-                  className="text-xs font-bold border border-amber-500/40 bg-card hover:bg-secondary text-foreground px-3 py-1 rounded-lg transition-all cursor-pointer shadow-xs"
+                  className="text-xs font-bold border border-amber-500/40 bg-card hover:bg-secondary text-foreground px-3 py-1.5 rounded-lg transition-all cursor-pointer shadow-xs"
                 >
                   Unlock & Revise u/s 139(5)
                 </button>
@@ -499,12 +499,12 @@ export function InterviewFilingFlow({
             </div>
           </div>
         )}
-        <fieldset disabled={submitted} className="space-y-6">
+        <fieldset disabled={submitted} className="space-y-5 sm:space-y-6">
         
         {/* Step 0: Assessee Identification & Statutory Bank Particulars */}
         {stepIndex === 0 && (
-          <div className="space-y-5">
-            <div className="flex items-center justify-between">
+          <div className="space-y-4 sm:space-y-5">
+            <div className="flex items-center justify-between flex-wrap gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
                 <UserCheck size={14} /> Part A General · Assessee Particulars
               </span>
@@ -513,14 +513,14 @@ export function InterviewFilingFlow({
               </span>
             </div>
 
-            <h3 className="text-xl font-bold text-foreground">
+            <h3 className="text-lg sm:text-xl font-bold text-foreground leading-snug">
               Confirm your statutory taxpayer identity and refund bank.
             </h3>
             <p className="text-xs text-muted-foreground leading-relaxed">
               These details must match your Permanent Account Number database. Tax refunds approved by CPC will be credited directly to this pre-validated account.
             </p>
 
-            <div className="grid gap-3.5 sm:grid-cols-2">
+            <div className="grid gap-3 sm:gap-3.5 sm:grid-cols-2">
               <div className="space-y-1">
                 <label className="text-[11px] font-bold text-muted-foreground uppercase">Permanent Account Number (PAN)</label>
                 <input
@@ -528,7 +528,7 @@ export function InterviewFilingFlow({
                   maxLength={10}
                   value={pan}
                   onChange={e => setPan(e.target.value.toUpperCase())}
-                  className="w-full rounded-xl border bg-background px-3.5 py-2 text-xs font-mono font-bold uppercase outline-none focus:ring-2 focus:ring-ring"
+                  className="w-full rounded-xl border bg-background px-3.5 py-2.5 min-h-[44px] text-sm sm:text-xs font-mono font-bold uppercase outline-none focus:ring-2 focus:ring-ring"
                 />
               </div>
               <div className="space-y-1">
@@ -537,7 +537,7 @@ export function InterviewFilingFlow({
                   type="text"
                   value={name}
                   onChange={e => setName(e.target.value)}
-                  className="w-full rounded-xl border bg-background px-3.5 py-2 text-xs font-bold outline-none focus:ring-2 focus:ring-ring"
+                  className="w-full rounded-xl border bg-background px-3.5 py-2.5 min-h-[44px] text-sm sm:text-xs font-bold outline-none focus:ring-2 focus:ring-ring"
                 />
               </div>
               <div className="space-y-1">
@@ -547,7 +547,7 @@ export function InterviewFilingFlow({
                   maxLength={12}
                   value={aadhaar}
                   onChange={e => setAadhaar(e.target.value)}
-                  className="w-full rounded-xl border bg-background px-3.5 py-2 text-xs font-mono font-bold outline-none focus:ring-2 focus:ring-ring"
+                  className="w-full rounded-xl border bg-background px-3.5 py-2.5 min-h-[44px] text-sm sm:text-xs font-mono font-bold outline-none focus:ring-2 focus:ring-ring"
                 />
               </div>
               <div className="space-y-1">
@@ -556,7 +556,7 @@ export function InterviewFilingFlow({
                   type="date"
                   value={dob}
                   onChange={e => setDob(e.target.value)}
-                  className="w-full rounded-xl border bg-background px-3.5 py-2 text-xs font-bold outline-none focus:ring-2 focus:ring-ring"
+                  className="w-full rounded-xl border bg-background px-3.5 py-2.5 min-h-[44px] text-sm sm:text-xs font-bold outline-none focus:ring-2 focus:ring-ring"
                 />
               </div>
               <div className="space-y-1">
@@ -566,7 +566,7 @@ export function InterviewFilingFlow({
                   maxLength={10}
                   value={mobile}
                   onChange={e => setMobile(e.target.value)}
-                  className="w-full rounded-xl border bg-background px-3.5 py-2 text-xs font-mono font-bold outline-none focus:ring-2 focus:ring-ring"
+                  className="w-full rounded-xl border bg-background px-3.5 py-2.5 min-h-[44px] text-sm sm:text-xs font-mono font-bold outline-none focus:ring-2 focus:ring-ring"
                 />
               </div>
               <div className="space-y-1">
@@ -575,7 +575,7 @@ export function InterviewFilingFlow({
                   type="email"
                   value={email}
                   onChange={e => setEmail(e.target.value)}
-                  className="w-full rounded-xl border bg-background px-3.5 py-2 text-xs font-bold outline-none focus:ring-2 focus:ring-ring"
+                  className="w-full rounded-xl border bg-background px-3.5 py-2.5 min-h-[44px] text-sm sm:text-xs font-bold outline-none focus:ring-2 focus:ring-ring"
                 />
               </div>
               <div className="sm:col-span-2 space-y-1">
@@ -584,7 +584,7 @@ export function InterviewFilingFlow({
                   type="text"
                   value={address}
                   onChange={e => setAddress(e.target.value)}
-                  className="w-full rounded-xl border bg-background px-3.5 py-2 text-xs font-medium outline-none focus:ring-2 focus:ring-ring"
+                  className="w-full rounded-xl border bg-background px-3.5 py-2.5 min-h-[44px] text-sm sm:text-xs font-medium outline-none focus:ring-2 focus:ring-ring"
                 />
               </div>
               <div className="space-y-1">
@@ -593,7 +593,7 @@ export function InterviewFilingFlow({
                   type="text"
                   value={bankAccount}
                   onChange={e => setBankAccount(e.target.value)}
-                  className="w-full rounded-xl border bg-background px-3.5 py-2 text-xs font-mono font-bold outline-none focus:ring-2 focus:ring-ring"
+                  className="w-full rounded-xl border bg-background px-3.5 py-2.5 min-h-[44px] text-sm sm:text-xs font-mono font-bold outline-none focus:ring-2 focus:ring-ring"
                 />
               </div>
               <div className="space-y-1">
@@ -602,7 +602,7 @@ export function InterviewFilingFlow({
                   type="text"
                   value={ifsc}
                   onChange={e => setIfsc(e.target.value.toUpperCase())}
-                  className="w-full rounded-xl border bg-background px-3.5 py-2 text-xs font-mono font-bold uppercase outline-none focus:ring-2 focus:ring-ring"
+                  className="w-full rounded-xl border bg-background px-3.5 py-2.5 min-h-[44px] text-sm sm:text-xs font-mono font-bold uppercase outline-none focus:ring-2 focus:ring-ring"
                 />
               </div>
             </div>
@@ -678,11 +678,11 @@ export function InterviewFilingFlow({
               Includes gross salary, perquisites, and allowances reported under Section 17(1) of Form 16.
             </p>
 
-            <div className="grid grid-cols-2 gap-3 pt-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => setHasSalary(true)}
-                className={`rounded-2xl border-2 p-4 text-center font-bold text-xs transition-all cursor-pointer ${
+                className={`rounded-2xl border-2 p-3.5 sm:p-4 text-center font-bold text-xs min-h-[46px] transition-all cursor-pointer ${
                   hasSalary ? 'border-primary bg-primary/10 text-primary shadow-xs' : 'hover:bg-secondary'
                 }`}
               >
@@ -691,7 +691,7 @@ export function InterviewFilingFlow({
               <button
                 type="button"
                 onClick={() => setHasSalary(false)}
-                className={`rounded-2xl border-2 p-4 text-center font-bold text-xs transition-all cursor-pointer ${
+                className={`rounded-2xl border-2 p-3.5 sm:p-4 text-center font-bold text-xs min-h-[46px] transition-all cursor-pointer ${
                   !hasSalary ? 'border-primary bg-primary/10 text-primary shadow-xs' : 'hover:bg-secondary'
                 }`}
               >
@@ -1001,7 +1001,7 @@ export function InterviewFilingFlow({
               <button
                 type="button"
                 onClick={() => setPreferredRegime('new')}
-                className={`rounded-2xl border-2 p-5 text-left space-y-3 transition-all cursor-pointer ${
+                className={`rounded-2xl border-2 p-4 sm:p-5 text-left space-y-3 transition-all cursor-pointer ${
                   preferredRegime === 'new'
                     ? 'border-primary bg-primary/10 shadow-md ring-2 ring-primary/30'
                     : 'hover:bg-secondary/60'
@@ -1025,7 +1025,7 @@ export function InterviewFilingFlow({
               <button
                 type="button"
                 onClick={() => setPreferredRegime('old')}
-                className={`rounded-2xl border-2 p-5 text-left space-y-3 transition-all cursor-pointer ${
+                className={`rounded-2xl border-2 p-4 sm:p-5 text-left space-y-3 transition-all cursor-pointer ${
                   preferredRegime === 'old'
                     ? 'border-primary bg-primary/10 shadow-md ring-2 ring-primary/30'
                     : 'hover:bg-secondary/60'
@@ -1048,13 +1048,14 @@ export function InterviewFilingFlow({
             </div>
 
             {bestSavings > 0 && (
-              <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-xs text-emerald-800 dark:text-emerald-300 flex items-center justify-between">
+              <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 sm:p-4 text-xs text-emerald-800 dark:text-emerald-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <span>⚡ You save <strong>{inr(bestSavings)}</strong> by selecting the New Tax Regime!</span>
                 <span className="font-bold uppercase text-[10px] bg-emerald-500/20 px-2 py-0.5 rounded">Optimal Option</span>
               </div>
             )}
           </div>
         )}
+        </fieldset>
 
         {/* Step 8: Review, Income Breakdown Graph & Final Submission */}
         {stepIndex === 8 && (
@@ -1161,45 +1162,41 @@ export function InterviewFilingFlow({
                 </div>
 
                 <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => window.location.href = '/verify'}
+                  <Link
+                    href="/verify"
                     className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-xs font-bold text-primary-foreground shadow-md transition-all hover:opacity-90 active:scale-95 cursor-pointer"
                     data-testid="link-interview-e-verify"
                   >
                     <ShieldCheck size={16} /> Proceed to e-Verify (Aadhaar OTP)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => window.location.href = '/submissions'}
+                  </Link>
+                  <Link
+                    href="/submissions"
                     className="inline-flex items-center gap-2 rounded-xl border bg-secondary/80 hover:bg-secondary px-5 py-3 text-xs font-bold text-foreground transition-colors cursor-pointer"
                     data-testid="link-interview-submissions"
                   >
                     <FileCheck2 size={16} /> View Status & Download Summary
-                  </button>
+                  </Link>
                   {onReviseReturn && (
                     <button
                       type="button"
                       onClick={onReviseReturn}
-                      className="inline-flex items-center gap-2 rounded-xl border border-primary/40 bg-card hover:bg-secondary px-4 py-3 text-xs font-bold text-foreground transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 rounded-xl border border-primary/40 bg-card hover:bg-secondary px-4 py-3 text-xs font-bold text-foreground transition-colors cursor-pointer active:scale-95"
                       data-testid="button-interview-revise"
                     >
                       <FileCheck2 size={16} /> Unlock & Revise Return u/s 139(5)
                     </button>
                   )}
-                  <button
-                    type="button"
-                    onClick={() => window.location.href = '/preview'}
+                  <Link
+                    href="/preview"
                     className="inline-flex items-center gap-2 rounded-xl border px-4 py-3 text-xs font-bold text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                   >
                     Return Breakdown
-                  </button>
+                  </Link>
                 </div>
               </div>
             )}
           </div>
         )}
-        </fieldset>
 
         {/* Bottom Navigation Buttons */}
         <div className="flex items-center justify-between border-t pt-4">

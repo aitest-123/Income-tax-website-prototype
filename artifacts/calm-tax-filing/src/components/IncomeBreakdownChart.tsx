@@ -67,7 +67,7 @@ export function IncomeBreakdownChart({
   };
 
   return (
-    <div className={`rounded-2xl border bg-card p-5 md:p-6 space-y-4 ${className}`}>
+    <div className={`rounded-2xl border bg-card p-3.5 sm:p-5 md:p-6 space-y-4 ${className}`}>
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
